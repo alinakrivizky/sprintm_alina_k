@@ -21,12 +21,16 @@ class ListingData:
         self.description = description
         self.price = price
 
-    def to_dict(self):
+    def listing_fields(self) -> dict:
         return {
             "name": self.name,
             "category": self.category,
             "condition": self.condition,
             "city": self.city,
             "description": self.description,
-            "price": str(self.price),
+            "price": self.price,
         }
+
+    def to_dict(self) -> dict:
+        """Multipart payload: every value is sent as a string."""
+        return {field: str(value) for field, value in self.listing_fields().items()}

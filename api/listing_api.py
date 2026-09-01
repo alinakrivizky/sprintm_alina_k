@@ -1,17 +1,9 @@
 import requests
-
-try:
-    from requests_toolbelt.multipart.encoder import MultipartEncoder
-except ImportError:  # pragma: no cover - fallback for environments without requests-toolbelt
-    class MultipartEncoder:
-        def __init__(self, fields: dict):
-            self.fields = fields
-            self.content_type = "application/x-www-form-urlencoded"
-
+from requests_toolbelt.multipart.encoder import MultipartEncoder
 from data.data_url import Url
 
 
-class ListingPage:
+class ListingApi:
     @staticmethod
     def multipart_headers(body: MultipartEncoder, access_token: str = ""):
         return {
